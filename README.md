@@ -11,10 +11,16 @@ Sistem IoT *end-to-end* untuk menghitung arus keluar-masuk ruangan secara *real-
 ## Struktur Repositori
 
 ```text
-room-occupancy-iot-kel10/
-├── firmware/
-│   └── kodetopik4_kel4.ino   # Kode Arduino ESP8266 (FSM, ToF A/B, PIR, relay, store-and-forward)
 ├── cloud-config/
-│   └── flows.json            # Ekspor flow Node-RED Dashboard 2.0
-├── AI_USAGE.md               # Pengungkapan penggunaan alat bantu AI
-└── README.md                 # Dokumentasi proyek
+│   └── flows.json                 # Alur Node-RED (Azure IoT Hub, Filter Anti-Replay, & Dashboard 2.0)
+├── docs/
+│   └── Data_Eksperimen_Topik4_IoT_Room_Occupancy_Counter.pdf  # Laporan data eksperimen & bukti pengujian
+├── firmware/
+│   └── kodetopik4_kel4.ino        # Kode sumber ESP8266 (FSM, 2x VL53L0X, PIR, Relay, MQTT/TLS, Store-and-Forward)
+├── tests/
+│   ├── uji1a_auth_salah.py        # Uji 1A: Penolakan kredensial/SAS Token salah (rc=5)
+│   ├── uji1b_tls_valid.py         # Uji 1B: Koneksi aman TLSv1.3 ke Azure IoT Hub (rc=0)
+│   ├── uji2_acl.py                # Uji 2: Isolasi topik/ACL antar perangkat (rc=7)
+│   └── uji3_replay.py             # Uji 3: Simulasi serangan replay (seq duplikat)
+├── AI_USAGE.md                    # Dokumentasi penggunaan AI dalam pengerjaan proyek
+└── README.md                      # Ringkasan dan panduan proyek
