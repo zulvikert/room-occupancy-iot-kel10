@@ -1,0 +1,588 @@
+[
+    {
+        "id": "2f568f76a9c1f934",
+        "type": "tab",
+        "label": "Flow 1",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "b429ef69e960e543",
+        "type": "azure-event-hub-receive",
+        "z": "2f568f76a9c1f934",
+        "name": "",
+        "connectionstring": "Endpoint=sb://ihsuprodhkres024dednamespace.servicebus.windows.net/;SharedAccessKeyName=iothubowner;SharedAccessKey=hDg12y4MphRhfZkWZmq8gj+WjPEH/pm+WAIoTB2BwBo=;EntityPath=iothub-ehub-kel10iothu-57996086-e063d2c632",
+        "eventhubname": "iothub-ehub-kel10iothu-57996086-e063d2c632",
+        "consumergroup": "$Default",
+        "x": 110,
+        "y": 360,
+        "wires": [
+            [
+                "ca589747f4dce6f3"
+            ]
+        ]
+    },
+    {
+        "id": "ca589747f4dce6f3",
+        "type": "json",
+        "z": "2f568f76a9c1f934",
+        "name": "",
+        "property": "payload",
+        "action": "obj",
+        "pretty": false,
+        "x": 310,
+        "y": 360,
+        "wires": [
+            [
+                "db41b232ba057d64",
+                "c4ea67dd0e6f3df2",
+                "dfd33e81942b7e4b",
+                "f56c42f6c37a1b92",
+                "e6dbc4589dae1e3a",
+                "50a41f768a674d9f",
+                "fdcfcdf8990ede92"
+            ]
+        ]
+    },
+    {
+        "id": "db41b232ba057d64",
+        "type": "debug",
+        "z": "2f568f76a9c1f934",
+        "name": "debug 1",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 460,
+        "y": 240,
+        "wires": []
+    },
+    {
+        "id": "c4ea67dd0e6f3df2",
+        "type": "change",
+        "z": "2f568f76a9c1f934",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "payload.occupancy",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 500,
+        "y": 360,
+        "wires": [
+            [
+                "8a896f3d48755dd6",
+                "a055703ffccb8cc0"
+            ]
+        ]
+    },
+    {
+        "id": "dfd33e81942b7e4b",
+        "type": "change",
+        "z": "2f568f76a9c1f934",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "payload.relay",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 500,
+        "y": 440,
+        "wires": [
+            [
+                "e46897f489ac5804"
+            ]
+        ]
+    },
+    {
+        "id": "f56c42f6c37a1b92",
+        "type": "change",
+        "z": "2f568f76a9c1f934",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "payload.pir",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 500,
+        "y": 520,
+        "wires": [
+            [
+                "e8e5656ecfb4e1eb"
+            ]
+        ]
+    },
+    {
+        "id": "e6dbc4589dae1e3a",
+        "type": "change",
+        "z": "2f568f76a9c1f934",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "payload.event",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 500,
+        "y": 600,
+        "wires": [
+            [
+                "3ca60f45946571a2"
+            ]
+        ]
+    },
+    {
+        "id": "8a896f3d48755dd6",
+        "type": "ui-gauge",
+        "z": "2f568f76a9c1f934",
+        "name": "",
+        "group": "b405b95104ee3ac1",
+        "order": 2,
+        "value": "payload",
+        "valueType": "msg",
+        "width": 3,
+        "height": 3,
+        "gtype": "gauge-half",
+        "gstyle": "needle",
+        "title": "Jumlah Orang",
+        "alwaysShowTitle": false,
+        "floatingTitlePosition": "top-left",
+        "units": "orang",
+        "icon": "",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "from": "0",
+                "color": "#5cd65c",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "4",
+                "color": "#ffc800",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "7",
+                "color": "#ea5353",
+                "text": "",
+                "textType": "label"
+            }
+        ],
+        "min": 0,
+        "max": 10,
+        "sizeThickness": 16,
+        "sizeGap": 4,
+        "sizeKeyThickness": 8,
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
+        "x": 780,
+        "y": 360,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "e46897f489ac5804",
+        "type": "ui-text",
+        "z": "2f568f76a9c1f934",
+        "group": "b405b95104ee3ac1",
+        "order": 4,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Status Relay",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 770,
+        "y": 440,
+        "wires": []
+    },
+    {
+        "id": "a055703ffccb8cc0",
+        "type": "ui-chart",
+        "z": "2f568f76a9c1f934",
+        "group": "b405b95104ee3ac1",
+        "name": "",
+        "label": "Grafik Okupansi",
+        "order": 5,
+        "chartType": "line",
+        "category": "",
+        "categoryType": "none",
+        "xAxisLabel": "",
+        "xAxisProperty": "",
+        "xAxisPropertyType": "timestamp",
+        "xAxisType": "time",
+        "xAxisFormat": "",
+        "xAxisFormatType": "auto",
+        "xmin": "",
+        "xmax": "",
+        "yAxisLabel": "",
+        "yAxisProperty": "payload",
+        "yAxisPropertyType": "msg",
+        "ymin": "1",
+        "ymax": "10",
+        "bins": 10,
+        "action": "append",
+        "stackSeries": false,
+        "pointShape": "circle",
+        "pointRadius": 4,
+        "showLegend": true,
+        "removeOlder": 1,
+        "removeOlderUnit": "3600",
+        "removeOlderPoints": "",
+        "colors": [
+            "#0095ff",
+            "#ff0000",
+            "#ff7f0e",
+            "#2ca02c",
+            "#a347e1",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "textColor": [
+            "#666666"
+        ],
+        "textColorDefault": true,
+        "gridColor": [
+            "#e5e5e5"
+        ],
+        "gridColorDefault": true,
+        "width": 6,
+        "height": 8,
+        "className": "",
+        "interpolation": "linear",
+        "x": 780,
+        "y": 300,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "7b388280992c2bd9",
+        "type": "ui-notification",
+        "z": "2f568f76a9c1f934",
+        "ui": "594677aea110d6c2",
+        "position": "top right",
+        "colorDefault": true,
+        "color": "#000000",
+        "displayTime": "3",
+        "showCountdown": true,
+        "outputs": 1,
+        "allowDismiss": true,
+        "dismissText": "Close",
+        "allowConfirm": false,
+        "confirmText": "Confirm",
+        "showInput": false,
+        "inputType": "text",
+        "inputLabel": "",
+        "raw": false,
+        "className": "",
+        "name": "",
+        "x": 750,
+        "y": 700,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "e8e5656ecfb4e1eb",
+        "type": "ui-text",
+        "z": "2f568f76a9c1f934",
+        "group": "b405b95104ee3ac1",
+        "order": 3,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Sensor PIR",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 790,
+        "y": 520,
+        "wires": []
+    },
+    {
+        "id": "3ca60f45946571a2",
+        "type": "ui-text",
+        "z": "2f568f76a9c1f934",
+        "group": "b405b95104ee3ac1",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Event Terakhir",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 800,
+        "y": 600,
+        "wires": []
+    },
+    {
+        "id": "50a41f768a674d9f",
+        "type": "trigger",
+        "z": "2f568f76a9c1f934",
+        "name": "",
+        "op1": "",
+        "op2": "OFFLINE: Device tidak kirim data!",
+        "op1type": "nul",
+        "op2type": "str",
+        "duration": "20",
+        "extend": true,
+        "overrideDelay": false,
+        "units": "s",
+        "reset": "",
+        "bytopic": "all",
+        "topic": "topic",
+        "outputs": 1,
+        "x": 490,
+        "y": 700,
+        "wires": [
+            [
+                "7b388280992c2bd9"
+            ]
+        ]
+    },
+    {
+        "id": "fdcfcdf8990ede92",
+        "type": "function",
+        "z": "2f568f76a9c1f934",
+        "name": "function 1",
+        "func": "if (msg.payload && msg.payload.occupancy >= 5) {\n    msg.payload = \"Peringatan: Okupansi penuh (\" + msg.payload.occupancy + \" orang)\";\n    return msg;\n} else {\n    return { reset: true };\n}",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 480,
+        "y": 800,
+        "wires": [
+            [
+                "a80b2fdb9075fc8e"
+            ]
+        ]
+    },
+    {
+        "id": "a80b2fdb9075fc8e",
+        "type": "trigger",
+        "z": "2f568f76a9c1f934",
+        "name": "",
+        "op1": "",
+        "op2": "",
+        "op1type": "nul",
+        "op2type": "payl",
+        "duration": "5",
+        "extend": false,
+        "overrideDelay": false,
+        "units": "s",
+        "reset": "",
+        "bytopic": "all",
+        "topic": "topic",
+        "outputs": 1,
+        "x": 620,
+        "y": 800,
+        "wires": [
+            [
+                "3ad8bfb2ed61a3be"
+            ]
+        ]
+    },
+    {
+        "id": "3ad8bfb2ed61a3be",
+        "type": "ui-notification",
+        "z": "2f568f76a9c1f934",
+        "ui": "594677aea110d6c2",
+        "position": "top right",
+        "colorDefault": false,
+        "color": "#ff0000",
+        "displayTime": "5",
+        "showCountdown": true,
+        "outputs": 1,
+        "allowDismiss": true,
+        "dismissText": "Close",
+        "allowConfirm": false,
+        "confirmText": "Confirm",
+        "showInput": false,
+        "inputType": "text",
+        "inputLabel": "",
+        "raw": false,
+        "className": "",
+        "name": "Toast Okupansi Penuh",
+        "x": 820,
+        "y": 800,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "b405b95104ee3ac1",
+        "type": "ui-group",
+        "name": "Monitoring Real-Time",
+        "page": "ed553f6feda7299b",
+        "width": 6,
+        "height": 1,
+        "order": 1,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "594677aea110d6c2",
+        "type": "ui-base",
+        "name": "My Dashboard",
+        "path": "/dashboard",
+        "appIcon": "",
+        "includeClientData": true,
+        "acceptsClientConfig": [
+            "ui-notification",
+            "ui-control"
+        ],
+        "showPathInSidebar": false,
+        "headerContent": "page",
+        "navigationStyle": "default",
+        "titleBarStyle": "default",
+        "showReconnectNotification": true,
+        "notificationDisplayTime": 1,
+        "showDisconnectNotification": true,
+        "allowInstall": false,
+        "allowDebugView": true
+    },
+    {
+        "id": "ed553f6feda7299b",
+        "type": "ui-page",
+        "name": "Room Occupancy",
+        "ui": "594677aea110d6c2",
+        "path": "/occupancy",
+        "icon": "home",
+        "layout": "grid",
+        "theme": "7e4ceb21c55c3dcc",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": "0",
+                "cols": "3"
+            },
+            {
+                "name": "Tablet",
+                "px": "576",
+                "cols": "6"
+            },
+            {
+                "name": "Small Desktop",
+                "px": "768",
+                "cols": "9"
+            },
+            {
+                "name": "Desktop",
+                "px": "1024",
+                "cols": "12"
+            }
+        ],
+        "tabs": [],
+        "untabbedGroups": "tabs",
+        "order": 1,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "7e4ceb21c55c3dcc",
+        "type": "ui-theme",
+        "name": "Default Theme",
+        "colors": {
+            "surface": "#fcfcfd",
+            "primary": "#0d74ce",
+            "bgPage": "#f9f9fb",
+            "groupBg": "#ffffff",
+            "groupOutline": "#d9d9e0"
+        },
+        "sizes": {
+            "density": "default",
+            "pagePadding": "12px",
+            "groupGap": "12px",
+            "groupBorderRadius": "4px",
+            "widgetGap": "12px"
+        }
+    },
+    {
+        "id": "774067d2b7b912ff",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-contrib-azure-eventhub-receive-jssdk": "0.0.16",
+            "@flowfuse/node-red-dashboard": "1.41.0"
+        }
+    }
+]
